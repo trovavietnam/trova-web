@@ -90,6 +90,20 @@ window.TROVA = {
    "pack": "Bao 40 kg",
    "unit": "bao",
    "price": null
+  },
+  {
+   "code": "SL01",
+   "name": "Vữa tự san phẳng",
+   "pack": null,
+   "unit": "bao",
+   "price": null
+  },
+  {
+   "code": "PG01",
+   "name": "Phụ gia công trường",
+   "pack": null,
+   "unit": "can",
+   "price": null
   }
  ]
 };
