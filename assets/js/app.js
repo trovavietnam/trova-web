@@ -8,6 +8,12 @@
   function cart() { return load(KEY, {}); }
   function fmt(n) { return n.toLocaleString('vi-VN') + ' đ'; }
   function priceText(p) { return p.price ? fmt(p.price) + ' / ' + p.unit : 'Chờ công bố giá'; }
+  // Mã có nhiều cỡ (vd WP01-5, WP01-20): giá hiển thị «Từ …» theo cỡ rẻ nhất
+  function baseText(code) {
+    var vs = D.products.filter(function (x) { return x.base === code; }); if (!vs.length) return null;
+    var ps = vs.filter(function (x) { return x.price; }).map(function (x) { return x.price; });
+    return ps.length ? 'Từ ' + fmt(Math.min.apply(null, ps)) + ' / ' + vs[0].unit : 'Chờ công bố giá';
+  }
   function count() { var c = cart(), n = 0; for (var k in c) n += c[k]; return n; }
   function badge() { document.querySelectorAll('[data-cart-count]').forEach(function (e) { e.textContent = count(); }); }
   function toast(t) {
@@ -18,15 +24,19 @@
   window.trovaAdd = function (code, qty) {
     qty = parseInt(qty || 1, 10); if (!(qty > 0)) qty = 1;
     var c = cart(); c[code] = (c[code] || 0) + qty; save(KEY, c); badge();
-    toast('Đã thêm ' + qty + ' ' + P[code].unit + ' ' + code + ' vào giỏ');
+    toast('Đã thêm ' + qty + ' ' + P[code].unit + ' ' + (P[code].base ? P[code].pack.toLowerCase() + ' ' + P[code].base : code) + ' vào giỏ');
   };
   // Giá trên thẻ, trang sản phẩm
-  document.querySelectorAll('[data-price]').forEach(function (e) { var p = P[e.getAttribute('data-price')]; if (p) e.textContent = priceText(p); });
+  document.querySelectorAll('[data-price]').forEach(function (e) { var k = e.getAttribute('data-price'), p = P[k]; if (p) e.textContent = priceText(p); else { var t = baseText(k); if (t) e.textContent = t; } });
+  // Trang SP nhiều cỡ: giá chính theo cỡ đang chọn
+  function selSize() { var s = document.querySelector('input[name=size]:checked'), pe = document.querySelector('.pd .price'); if (s && pe && P[s.value]) pe.textContent = priceText(P[s.value]); }
+  document.querySelectorAll('input[name=size]').forEach(function (i) { i.addEventListener('change', selSize); }); selSize();
   document.querySelectorAll('[data-add]').forEach(function (b) {
     b.addEventListener('click', function (ev) {
       ev.preventDefault();
       var q = b.getAttribute('data-qty-from'); var qty = q ? document.querySelector(q).value : 1;
-      window.trovaAdd(b.getAttribute('data-add'), qty);
+      var s = b.getAttribute('data-add-from'), se = s && document.querySelector(s);
+      window.trovaAdd(se ? se.value : b.getAttribute('data-add'), qty);
     });
   });
   document.querySelectorAll('[data-step]').forEach(function (b) {

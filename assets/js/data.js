@@ -1,5 +1,5 @@
 /* DỮ LIỆU WEBSITE TROVA – sửa file này để cập nhật giá, hotline, Zalo.
-   price: số nguyên VND (vd 185000), null = chờ công bố. hotline: "0901 234 567". zalo: đường dẫn Zalo OA. */
+   price: số nguyên VND (vd 185000), null = chờ công bố. Can/thùng 2 cỡ có mã bán riêng từng cỡ (vd WP01-5, WP01-20), mỗi cỡ một giá. hotline: "0901 234 567". zalo: đường dẫn Zalo OA. */
 window.TROVA = {
  "site": {
   "domain": "trova.vn",
@@ -9,100 +9,159 @@ window.TROVA = {
  "products": [
   {
    "code": "TA01",
-   "name": "Vữa dán gạch loại 1",
+   "name": "TROVA 501 · Vữa dán gạch gốc xi măng – trong nhà",
    "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
    "code": "TA02",
-   "name": "Vữa dán gạch loại 2",
+   "name": "TROVA 502 · Vữa dán gạch gốc xi măng – đa dụng trong nhà",
    "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
    "code": "TA03",
-   "name": "Vữa dán gạch loại 3",
+   "name": "TROVA 503 · Vữa dán gạch gốc xi măng – trong nhà và ngoài trời",
    "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
-   "code": "WP01",
-   "name": "Chống thấm gốc xi măng 1:3",
-   "pack": "Bộ 20 kg (5 + 15)",
-   "unit": "bộ",
+   "code": "WP01-5",
+   "base": "WP01",
+   "name": "TROVA 301 · Latex chống thấm đa dụng cho vữa xi măng",
+   "pack": "Can 5 kg",
+   "unit": "can",
+   "price": null
+  },
+  {
+   "code": "WP01-20",
+   "base": "WP01",
+   "name": "TROVA 301 · Latex chống thấm đa dụng cho vữa xi măng",
+   "pack": "Can 20 kg",
+   "unit": "can",
    "price": null
   },
   {
    "code": "WP02",
-   "name": "Chống thấm gốc xi măng 1:1,5",
-   "pack": "Bộ 20 kg (8 + 12)",
+   "name": "TROVA 302 · Chống thấm gốc xi măng 2 thành phần – tỷ lệ 1:3",
+   "pack": "Bộ 20 kg",
    "unit": "bộ",
    "price": null
   },
   {
    "code": "WP03",
-   "name": "Chống thấm Acrylic tường",
-   "pack": null,
+   "name": "TROVA 303 · Chống thấm gốc xi măng 2 thành phần – đàn hồi cao",
+   "pack": "Bộ 20 kg",
+   "unit": "bộ",
+   "price": null
+  },
+  {
+   "code": "WP04-5",
+   "base": "WP04",
+   "name": "TROVA 304 · Chống thấm Acrylic đàn hồi – tường ngoài",
+   "pack": "Thùng 5 kg",
    "unit": "thùng",
    "price": null
   },
   {
-   "code": "WP04",
-   "name": "Chống thấm Acrylic mái",
-   "pack": null,
+   "code": "WP04-20",
+   "base": "WP04",
+   "name": "TROVA 304 · Chống thấm Acrylic đàn hồi – tường ngoài",
+   "pack": "Thùng 20 kg",
    "unit": "thùng",
    "price": null
   },
   {
-   "code": "WP05",
-   "name": "Chống thấm PU gốc nước",
-   "pack": null,
+   "code": "WP05-5",
+   "base": "WP05",
+   "name": "TROVA 305 · Chống thấm Acrylic đàn hồi cao – sàn mái",
+   "pack": "Thùng 5 kg",
+   "unit": "thùng",
+   "price": null
+  },
+  {
+   "code": "WP05-20",
+   "base": "WP05",
+   "name": "TROVA 305 · Chống thấm Acrylic đàn hồi cao – sàn mái",
+   "pack": "Thùng 20 kg",
+   "unit": "thùng",
+   "price": null
+  },
+  {
+   "code": "WP06-5",
+   "base": "WP06",
+   "name": "TROVA 306 · Chống thấm PU cải tiến, gốc nước – đàn hồi siêu cao",
+   "pack": "Thùng 5 kg",
+   "unit": "thùng",
+   "price": null
+  },
+  {
+   "code": "WP06-20",
+   "base": "WP06",
+   "name": "TROVA 306 · Chống thấm PU cải tiến, gốc nước – đàn hồi siêu cao",
+   "pack": "Thùng 20 kg",
    "unit": "thùng",
    "price": null
   },
   {
    "code": "MOTA01",
-   "name": "Vữa xây tô trộn sẵn M7,5",
-   "pack": null,
+   "name": "TROVA 101 · Vữa xây tô trộn sẵn mác M7,5",
+   "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
    "code": "MOTA02",
-   "name": "Vữa xây tô trộn sẵn M10",
-   "pack": null,
+   "name": "TROVA 102 · Vữa xây tô trộn sẵn mác M10",
+   "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
    "code": "FINI01",
-   "name": "Bột trét trong nhà",
+   "name": "TROVA 601 · Bột trét tường gốc xi măng – trong nhà",
    "pack": "Bao 40 kg",
    "unit": "bao",
    "price": null
   },
   {
    "code": "FINI02",
-   "name": "Bột trét ngoài trời",
+   "name": "TROVA 602 · Bột trét tường gốc xi măng – ngoài trời",
    "pack": "Bao 40 kg",
    "unit": "bao",
    "price": null
   },
   {
-   "code": "SL01",
-   "name": "Vữa tự san phẳng",
-   "pack": null,
+   "code": "SL01-5",
+   "base": "SL01",
+   "name": "TROVA 401 · Lớp quét lót gốc nước cho vữa tự san phẳng",
+   "pack": "Can 5 kg",
+   "unit": "can",
+   "price": null
+  },
+  {
+   "code": "SL01-20",
+   "base": "SL01",
+   "name": "TROVA 401 · Lớp quét lót gốc nước cho vữa tự san phẳng",
+   "pack": "Can 20 kg",
+   "unit": "can",
+   "price": null
+  },
+  {
+   "code": "SL02",
+   "name": "TROVA 402 · Vữa tự san phẳng gốc xi măng – lớp 1 – 10 mm",
+   "pack": "Bao 20 kg",
    "unit": "bao",
    "price": null
   },
   {
-   "code": "PG01",
-   "name": "Phụ gia công trường",
-   "pack": null,
-   "unit": "can",
+   "code": "PG03",
+   "name": "TROVA 203 · Phụ gia tạo chảy, bù co ngót cho vữa rót và hồ bơm",
+   "pack": "Gói 0,5 kg",
+   "unit": "gói",
    "price": null
   }
  ]
