@@ -396,3 +396,10 @@ h1,h2,h3,.srch h2,.sh h2{text-wrap:balance}
 @media(max-width:1180px){.wy .wrap{grid-template-columns:1fr 1fr;row-gap:28px}.wy .it:nth-child(3){border-left:0;padding-left:0}}
 @media(max-width:640px){.wy .wrap{grid-template-columns:1fr}.wy .it{border-left:0;padding-left:0}.wy .it b{font-size:22px}}
 .wy .it span:not(.wi){text-wrap:balance}
+/* bước mua hàng v2.1: số cao bằng khối chữ */
+.stx{gap:22px;align-items:stretch}
+.stx .sn{flex:0 0 118px;width:118px;font-size:74px;line-height:.82;letter-spacing:-3px;display:flex;align-items:center;padding-right:22px;border-right:2px solid #F3E3D6}
+.stx > div:last-child{display:flex;flex-direction:column;justify-content:center}
+.stx p{text-wrap:balance;margin-top:4px}
+@media(max-width:640px){.stx{gap:14px;padding:18px}.stx .sn{flex:0 0 66px;width:66px;font-size:44px;padding-right:12px;letter-spacing:-1.5px}}
+.stx h4{text-wrap:balance}
