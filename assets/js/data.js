@@ -8,24 +8,24 @@ window.TROVA = {
  },
  "products": [
   {
-   "code": "TA01",
-   "name": "TROVA 501 · Vữa dán gạch gốc xi măng – trong nhà",
+   "code": "MOTA01",
+   "name": "TROVA 101 · Vữa xây tô trộn sẵn mác M7,5",
    "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
-   "code": "TA02",
-   "name": "TROVA 502 · Vữa dán gạch gốc xi măng – đa dụng trong nhà",
+   "code": "MOTA02",
+   "name": "TROVA 102 · Vữa xây tô trộn sẵn mác M10",
    "pack": "Bao 25 kg",
    "unit": "bao",
    "price": null
   },
   {
-   "code": "TA03",
-   "name": "TROVA 503 · Vữa dán gạch gốc xi măng – trong nhà và ngoài trời",
-   "pack": "Bao 25 kg",
-   "unit": "bao",
+   "code": "PG03",
+   "name": "TROVA 203 · Phụ gia tạo chảy, bù co ngót cho vữa rót và hồ bơm",
+   "pack": "Gói 0,5 kg",
+   "unit": "gói",
    "price": null
   },
   {
@@ -107,34 +107,6 @@ window.TROVA = {
    "price": null
   },
   {
-   "code": "MOTA01",
-   "name": "TROVA 101 · Vữa xây tô trộn sẵn mác M7,5",
-   "pack": "Bao 25 kg",
-   "unit": "bao",
-   "price": null
-  },
-  {
-   "code": "MOTA02",
-   "name": "TROVA 102 · Vữa xây tô trộn sẵn mác M10",
-   "pack": "Bao 25 kg",
-   "unit": "bao",
-   "price": null
-  },
-  {
-   "code": "FINI01",
-   "name": "TROVA 601 · Bột trét tường gốc xi măng – trong nhà",
-   "pack": "Bao 40 kg",
-   "unit": "bao",
-   "price": null
-  },
-  {
-   "code": "FINI02",
-   "name": "TROVA 602 · Bột trét tường gốc xi măng – ngoài trời",
-   "pack": "Bao 40 kg",
-   "unit": "bao",
-   "price": null
-  },
-  {
    "code": "SL01-5",
    "base": "SL01",
    "name": "TROVA 401 · Lớp quét lót gốc nước cho vữa tự san phẳng",
@@ -158,10 +130,38 @@ window.TROVA = {
    "price": null
   },
   {
-   "code": "PG03",
-   "name": "TROVA 203 · Phụ gia tạo chảy, bù co ngót cho vữa rót và hồ bơm",
-   "pack": "Gói 0,5 kg",
-   "unit": "gói",
+   "code": "TA01",
+   "name": "TROVA 501 · Vữa dán gạch gốc xi măng – trong nhà",
+   "pack": "Bao 25 kg",
+   "unit": "bao",
+   "price": null
+  },
+  {
+   "code": "TA02",
+   "name": "TROVA 502 · Vữa dán gạch gốc xi măng – đa dụng trong nhà",
+   "pack": "Bao 25 kg",
+   "unit": "bao",
+   "price": null
+  },
+  {
+   "code": "TA03",
+   "name": "TROVA 503 · Vữa dán gạch gốc xi măng – trong nhà và ngoài trời",
+   "pack": "Bao 25 kg",
+   "unit": "bao",
+   "price": null
+  },
+  {
+   "code": "FINI01",
+   "name": "TROVA 601 · Bột trét tường gốc xi măng – trong nhà",
+   "pack": "Bao 40 kg",
+   "unit": "bao",
+   "price": null
+  },
+  {
+   "code": "FINI02",
+   "name": "TROVA 602 · Bột trét tường gốc xi măng – ngoài trời",
+   "pack": "Bao 40 kg",
+   "unit": "bao",
    "price": null
   }
  ]

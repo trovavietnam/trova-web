@@ -48,6 +48,56 @@
   // Liên hệ
   document.querySelectorAll('[data-hotline]').forEach(function (e) { e.textContent = D.site.hotline || 'Đang cập nhật'; if (D.site.hotline) e.closest('a') && (e.closest('a').href = 'tel:' + D.site.hotline.replace(/\s/g, '')); });
   document.querySelectorAll('[data-zalo]').forEach(function (e) { e.textContent = D.site.zalo ? 'TROVA' : 'Đang cập nhật'; if (D.site.zalo) e.closest('a') && (e.closest('a').href = D.site.zalo); });
+  // Thanh tab trang SP: dính dưới đầu trang, tô tab của mục đang xem
+  var pt = document.querySelector('.ptab');
+  if (pt) {
+    var hd = document.querySelector('header.site');
+    var setH = function () { if (hd) document.documentElement.style.setProperty('--hh', hd.offsetHeight + 'px'); };
+    setH(); window.addEventListener('resize', setH);
+    var links = pt.querySelectorAll('a'), secs = [].map.call(links, function (l) { return document.querySelector(l.getAttribute('href')); });
+    var onS = function () {
+      var y = window.scrollY + (hd ? hd.offsetHeight : 0) + pt.offsetHeight + 20, k = -1;
+      secs.forEach(function (s, i) { if (s && s.offsetTop <= y) k = i; });
+      links.forEach(function (l, i) { l.classList.toggle('on', i === k); });
+      if (k >= 0) { var a = links[k]; if (a.offsetLeft < pt.firstElementChild.scrollLeft || a.offsetLeft + a.offsetWidth > pt.firstElementChild.scrollLeft + pt.firstElementChild.clientWidth) pt.firstElementChild.scrollLeft = a.offsetLeft - 16; }
+    };
+    window.addEventListener('scroll', onS, { passive: true }); onS();
+  }
+  // Công cụ tính vật tư (trang chủ). Định mức theo TDS; lấy mức cao, chưa cộng hao hụt.
+  var cl = document.getElementById('calc'), CD = window.TROVA_CALC;
+  if (cl && CD) {
+    var $ = function (i) { return document.getElementById(i); }, nf = function (x) { return (Math.round(x * 100) / 100).toLocaleString('vi-VN'); };
+    $('cp').innerHTML = CD.map(function (d, i) { return '<option value="' + i + '">' + d.n + ' · ' + d.s + '</option>'; }).join('');
+    var setP = function () {
+      var d = CD[$('cp').value];
+      $('co').innerHTML = d.o.map(function (o, i) { return '<option value="' + i + '">' + o[0] + '</option>'; }).join('');
+      $('cow').style.display = d.o.length > 1 ? '' : 'none';
+      $('ctw').style.display = d.t ? '' : 'none';
+      if (d.t) { $('ct').value = d.t[2]; $('ct').min = d.t[0]; $('ct').max = d.t[1]; }
+      $('cg').href = 'san-pham/' + ({ TA: 'vua-dan-gach', WP: 'chong-tham', MOTA: 'vua-xay-to', FINI: 'bot-tret', SL: 'vua-tu-san-phang' })[d.c.replace(/\d+$/, '')] + '/' + d.c.toLowerCase() + '/index.html';
+      run();
+    };
+    var run = function () {
+      var d = CD[$('cp').value], A = parseFloat($('ca').value) || 0, T = parseFloat($('ct').value) || 0, o = d.o[$('co').value || 0], lo, hi, how;
+      if (!(A > 0)) { $('cr').textContent = '…'; $('cd').textContent = 'Nhập diện tích'; return; }
+      if (d.m === 'vol') {
+        var L = A * T; lo = hi = null;
+        var n = Math.ceil(L / d.y);
+        $('cr').textContent = n + ' ' + d.u + ' ' + d.p[0] + ' kg';
+        $('cd').textContent = nf(L) + ' lít vữa (' + nf(A) + ' m² × ' + nf(T) + ' mm), năng suất ~' + nf(d.y) + ' lít vữa / bao. Chưa tính hao hụt.';
+        return;
+      }
+      var f = d.m === 'mm' ? T : 1; lo = A * o[1] * f; hi = A * o[2] * f;
+      how = (o[1] === o[2] ? nf(o[1]) : nf(o[1]) + '–' + nf(o[2])) + ' kg/m²' + (d.m === 'mm' ? '/mm × ' + nf(T) + ' mm' : '');
+      var big = d.p[0], sm = d.p[1], txt;
+      if (sm) { var nb = Math.floor(hi / big), ns = Math.ceil((hi - nb * big) / sm - 1e-9); if (ns * sm >= big) { nb++; ns = 0; } txt = [nb ? nb + ' ' + d.u + ' ' + big + ' kg' : '', ns ? ns + ' ' + d.u + ' ' + sm + ' kg' : ''].filter(Boolean).join(' + ') || '1 ' + d.u + ' ' + sm + ' kg'; }
+      else txt = Math.max(1, Math.ceil(hi / big - 1e-9)) + ' ' + d.u + ' ' + big + ' kg';
+      $('cr').textContent = txt;
+      $('cd').textContent = 'Cần ' + (lo === hi ? nf(hi) : nf(lo) + '–' + nf(hi)) + ' kg (' + how + '). Tính theo mức cao, chưa cộng hao hụt.';
+    };
+    $('cp').addEventListener('change', setP); ['co', 'ca', 'ct'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); });
+    setP();
+  }
   // Menu điện thoại
   var bg = document.querySelector('.burger');
   if (bg) bg.addEventListener('click', function () { document.body.classList.toggle('menu-on'); });
