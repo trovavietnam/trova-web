@@ -3,7 +3,7 @@
 window.TROVA = {
  "site": {
   "domain": "trova.vn",
-  "hotline": null,
+  "hotline": "0914 765 778",
   "zalo": null
  },
  "products": [
