@@ -386,3 +386,5 @@ footer.ft2{background:var(--than);color:#dfe7e5;font-size:14px;padding:60px 0 0;
 .fl{bottom:76px;right:14px}.fl a{width:48px;height:48px}.ft2{padding-bottom:60px}}
 
 h1,h2,h3,.srch h2,.sh h2{text-wrap:balance}
+.ft2 .tt{display:inline-block;margin-top:12px;font-size:13px;color:#fff;opacity:.9;text-decoration:underline}
+.prose table.info{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:15px}.prose table.info th,.prose table.info td{border:1px solid #e3ddd1;padding:10px 12px;text-align:left;vertical-align:top}.prose table.info th{width:38%;background:#f6f2ea;font-weight:600}
