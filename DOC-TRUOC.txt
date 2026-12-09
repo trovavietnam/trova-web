@@ -1,0 +1,31 @@
+WEBSITE TROVA – BẢN CHẠY THỬ v0.1 (09/12/2026)
+
+1. XEM THỬ: mở file index.html bằng trình duyệt (Chrome, Safari). Bấm qua các trang, thêm vào giỏ, đặt thử đơn.
+   Đơn thử chỉ lưu trên trình duyệt đang dùng, KHÔNG gửi tới TROVA (chưa có máy chủ nhận đơn).
+
+2. SỬA GIÁ, HOTLINE, ZALO: mở assets/js/data.js bằng trình soạn văn bản.
+   - price: số nguyên VND, ví dụ 185000; null = "Chờ công bố giá".
+   - hotline: "0901 234 567"; zalo: đường dẫn Zalo OA.
+   Lưu file, tải lại trang là thấy.
+
+3. TRƯỚC KHI MỞ BÁN THẬT (chưa làm):
+   - Chọn hosting/nền tảng; cấu hình tên miền trova.vn + SSL; 3 tên miền còn lại chuyển hướng 301.
+   - Nối form đặt hàng, báo giá với nơi nhận đơn (email, Zalo, Google Sheet hoặc nền tảng bán hàng).
+   - Bảng giá duyệt; hình thức thanh toán; chính sách (đang là bản nháp, cần rà soát pháp lý).
+   - Đăng ký kinh doanh; thủ tục thông báo website TMĐT với Bộ Công Thương.
+   - Bỏ dải "BẢN CHẠY THỬ", bỏ thẻ noindex trong các trang và sửa robots.txt.
+
+4. CẤU TRÚC: index.html (trang chủ), san-pham/, hang-muc/, huong-dan/, tai-lieu/, ve-trova/, bao-gia/,
+   gio-hang/, thanh-toan/, tra-cuu-don-hang/, chinh-sach/, assets/ (css, js, ảnh, font Montserrat tự lưu – giấy phép OFL).
+   Toàn bộ là HTML tĩnh: tải nguyên thư mục lên bất kỳ hosting nào là chạy.
+
+5. ĐƯA LÊN GITHUB PAGES VÀ TRỎ trova.vn (khi đã chọn tài khoản GitHub)
+   a. Đưa toàn bộ thư mục này vào một kho GitHub; bật Settings > Pages, nguồn: nhánh main, thư mục gốc.
+      Kho riêng tư chỉ dùng Pages được khi tài khoản có gói trả phí; kho công khai thì miễn phí.
+   b. File CNAME (đã có sẵn, ghi trova.vn) báo GitHub dùng tên miền trova.vn.
+   c. Tại trang quản lý tên miền Mắt Bão, bản ghi DNS của trova.vn (theo tài liệu GitHub Pages, kiểm tra lại khi làm):
+      - 4 bản ghi A cho @: 185.199.108.153 · 185.199.109.153 · 185.199.110.153 · 185.199.111.153
+      - 1 bản ghi CNAME cho www: <tên-tài-khoản>.github.io
+   d. Chờ DNS cập nhật, vào Settings > Pages bật "Enforce HTTPS".
+   e. trova.com.vn, trova.io.vn, trova.info.vn: dùng chức năng chuyển hướng (forward) tên miền 301 của Mắt Bão về https://trova.vn.
+   f. Nên xác minh tên miền trong cài đặt GitHub (Verified domains) để tránh bị người khác chiếm dụng.

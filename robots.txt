@@ -1,0 +1,3 @@
+# Bản chạy thử: chặn lập chỉ mục
+User-agent: *
+Disallow: /
