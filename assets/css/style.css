@@ -388,3 +388,11 @@ footer.ft2{background:var(--than);color:#dfe7e5;font-size:14px;padding:60px 0 0;
 h1,h2,h3,.srch h2,.sh h2{text-wrap:balance}
 .ft2 .tt{display:inline-block;margin-top:12px;font-size:13px;color:#fff;opacity:.9;text-decoration:underline}
 .prose table.info{width:100%;border-collapse:collapse;margin:8px 0 24px;font-size:15px}.prose table.info th,.prose table.info td{border:1px solid #e3ddd1;padding:10px 12px;text-align:left;vertical-align:top}.prose table.info th{width:38%;background:#f6f2ea;font-weight:600}
+/* dải số liệu v2.1 */
+.wy{padding:44px 0}.wy .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.wy .it{display:flex;align-items:center;gap:16px;padding:4px 24px;border-left:1px solid rgba(255,255,255,.14)}.wy .it:first-child{border-left:0;padding-left:0}
+.wy .wi{flex:0 0 60px;width:60px;height:60px;border-radius:50%;background:#fff;display:grid;place-items:center}.wy .wi img{width:34px;height:34px}
+.wy .it b{display:block;font-size:26px;line-height:1.15;font-weight:800;color:var(--cam);white-space:nowrap}.wy .it span:not(.wi){display:block;font-size:14px;line-height:1.45;color:#dfe7e5;margin-top:4px}
+@media(max-width:1180px){.wy .wrap{grid-template-columns:1fr 1fr;row-gap:28px}.wy .it:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:640px){.wy .wrap{grid-template-columns:1fr}.wy .it{border-left:0;padding-left:0}.wy .it b{font-size:22px}}
+.wy .it span:not(.wi){text-wrap:balance}
