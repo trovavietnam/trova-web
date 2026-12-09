@@ -403,3 +403,7 @@ h1,h2,h3,.srch h2,.sh h2{text-wrap:balance}
 .stx p{text-wrap:balance;margin-top:4px}
 @media(max-width:640px){.stx{gap:14px;padding:18px}.stx .sn{flex:0 0 66px;width:66px;font-size:44px;padding-right:12px;letter-spacing:-1.5px}}
 .stx h4{text-wrap:balance}
+.wy .wi{flex:0 0 84px;width:84px;height:84px}.wy .wi img{width:50px;height:50px}.wy .it{gap:18px}
+@media(max-width:640px){.wy .wi{flex:0 0 72px;width:72px;height:72px}.wy .wi img{width:44px;height:44px}}
+@media(max-width:1240px){.wy .wrap{grid-template-columns:1fr 1fr;row-gap:28px}.wy .it:nth-child(3){border-left:0;padding-left:0}}
+@media(max-width:640px){.wy .wrap{grid-template-columns:1fr}.wy .it,.wy .it:nth-child(3){border-left:0;padding-left:0}}
