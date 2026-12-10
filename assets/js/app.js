@@ -29,7 +29,19 @@
   // Giá trên thẻ, trang sản phẩm
   document.querySelectorAll('[data-price]').forEach(function (e) { var k = e.getAttribute('data-price'), p = P[k]; if (p) e.textContent = priceText(p); else { var t = baseText(k); if (t) e.textContent = t; } });
   // Trang SP nhiều cỡ: giá chính theo cỡ đang chọn
-  function selSize() { var s = document.querySelector('input[name=size]:checked'), pe = document.querySelector('.pd .price'); if (s && pe && P[s.value]) pe.textContent = priceText(P[s.value]); }
+  function face() { var b = document.querySelector('.thb button.on'); return b ? b.getAttribute('data-face') : 'truoc'; }
+  function selSize() {
+    var s = document.querySelector('input[name=size]:checked'), pe = document.querySelector('.pd .price'), im = document.querySelector('.pd-img2 img');
+    if (s && pe && P[s.value]) pe.textContent = priceText(P[s.value]);
+    if (!s || !im) return;
+    var tb = document.querySelectorAll('.thb button'), f = s.getAttribute('data-img'), b = s.getAttribute('data-img-sau');
+    if (tb.length) { if (f) { tb[0].setAttribute('data-src', f); tb[0].querySelector('img').src = f; } if (b) { tb[1].setAttribute('data-src', b); tb[1].querySelector('img').src = b; } im.src = tb[face() === 'sau' ? 1 : 0].getAttribute('data-src'); }
+    else if (f) im.src = f;
+  }
+  document.querySelectorAll('.thb button').forEach(function (b) { b.addEventListener('click', function () {
+    document.querySelectorAll('.thb button').forEach(function (x) { x.classList.toggle('on', x === b); });
+    var im = document.querySelector('.pd-img2 img'); if (im) im.src = b.getAttribute('data-src');
+  }); });
   document.querySelectorAll('input[name=size]').forEach(function (i) { i.addEventListener('change', selSize); }); selSize();
   document.querySelectorAll('[data-add]').forEach(function (b) {
     b.addEventListener('click', function (ev) {
