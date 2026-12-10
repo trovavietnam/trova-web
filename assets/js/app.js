@@ -110,6 +110,22 @@
     $('cp').addEventListener('change', setP); ['co', 'ca', 'ct'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); });
     setP();
   }
+  // Menu thả ngang: Sản phẩm, Theo hạng mục (rê chuột hoặc bấm lần 1 để mở, bấm lần 2 để vào trang)
+  var mlinks = document.querySelectorAll('header nav a[data-mega]'), mT;
+  if (mlinks.length) {
+    var hdr = document.querySelector('header.site');
+    var closeM = function () { document.querySelectorAll('.mega.open').forEach(function (m) { m.classList.remove('open'); }); mlinks.forEach(function (l) { l.setAttribute('aria-expanded', 'false'); l.classList.remove('mo'); }); };
+    var openM = function (l) { clearTimeout(mT); closeM(); var m = document.getElementById(l.getAttribute('data-mega')); if (m) { m.classList.add('open'); l.setAttribute('aria-expanded', 'true'); l.classList.add('mo'); } };
+    mlinks.forEach(function (l) {
+      l.addEventListener('mouseenter', function () { if (window.matchMedia('(hover:hover)').matches) openM(l); });
+      l.addEventListener('click', function (ev) { if (l.getAttribute('aria-expanded') !== 'true') { ev.preventDefault(); openM(l); } });
+    });
+    document.querySelectorAll('header nav a:not([data-mega])').forEach(function (l) { l.addEventListener('mouseenter', closeM); });
+    hdr.addEventListener('mouseleave', function () { mT = setTimeout(closeM, 250); });
+    hdr.addEventListener('mouseenter', function () { clearTimeout(mT); });
+    document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape') closeM(); });
+    document.addEventListener('click', function (ev) { if (!hdr.contains(ev.target)) closeM(); });
+  }
   // Menu điện thoại
   var bg = document.querySelector('.burger');
   if (bg) bg.addEventListener('click', function () { document.body.classList.toggle('menu-on'); });
