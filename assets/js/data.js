@@ -22,6 +22,20 @@ window.TROVA = {
    "price": null
   },
   {
+   "code": "MOTA03",
+   "name": "TROVA 103 · Vữa rót bù co ngót gốc xi măng – 40 N/mm²",
+   "pack": "Bao 25 kg",
+   "unit": "bao",
+   "price": null
+  },
+  {
+   "code": "MOTA04",
+   "name": "TROVA 104 · Vữa rót bù co ngót gốc xi măng – 60 N/mm²",
+   "pack": "Bao 25 kg",
+   "unit": "bao",
+   "price": null
+  },
+  {
    "code": "PG03",
    "name": "TROVA 203 · Phụ gia tạo chảy, bù co ngót cho vữa rót và hồ bơm",
    "pack": "Gói 0,5 kg",
