@@ -510,3 +510,8 @@ header.site .mega .wrap{display:block;height:auto;gap:0}
 .soc2{margin:0}
 .soc2 a{background:#203A36;color:#fff;width:34px;height:34px}
 .soc2 a:hover{background:#E87932}
+/* v2.7 chủ sở hữu (11/12) */
+.ft2 .own{display:block;font-size:12.5px;opacity:.75;margin:4px 0 10px}
+/* v2.8 4 mặt thùng (12/12) */
+.thb button{flex:0 1 112px;min-width:0}.thb button[hidden]{display:none}
+@media(max-width:560px){.thb{gap:8px}.thb button span{font-size:11px}}

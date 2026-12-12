@@ -34,9 +34,11 @@
     var s = document.querySelector('input[name=size]:checked'), pe = document.querySelector('.pd .price'), im = document.querySelector('.pd-img2 img');
     if (s && pe && P[s.value]) pe.textContent = priceText(P[s.value]);
     if (!s || !im) return;
-    var tb = document.querySelectorAll('.thb button'), f = s.getAttribute('data-img'), b = s.getAttribute('data-img-sau');
-    if (tb.length) { if (f) { tb[0].setAttribute('data-src', f); tb[0].querySelector('img').src = f; } if (b) { tb[1].setAttribute('data-src', b); tb[1].querySelector('img').src = b; } im.src = tb[face() === 'sau' ? 1 : 0].getAttribute('data-src'); }
-    else if (f) im.src = f;
+    var fs = {}; try { fs = JSON.parse(s.getAttribute('data-faces') || '{}'); } catch (e) {}
+    var tb = document.querySelectorAll('.thb button'), cur = face(), keep = false;
+    tb.forEach(function (x) { var u = fs[x.getAttribute('data-face')]; x.hidden = !u; if (u) { x.setAttribute('data-src', u); x.querySelector('img').src = u; if (x.getAttribute('data-face') === cur) keep = true; } });
+    if (!keep) { cur = 'truoc'; tb.forEach(function (x) { x.classList.toggle('on', x.getAttribute('data-face') === 'truoc'); }); }
+    if (fs[cur]) im.src = fs[cur];
   }
   document.querySelectorAll('.thb button').forEach(function (b) { b.addEventListener('click', function () {
     document.querySelectorAll('.thb button').forEach(function (x) { x.classList.toggle('on', x === b); });
@@ -183,7 +185,11 @@
   var q = document.getElementById('quote');
   if (q) q.addEventListener('submit', function (e) {
     e.preventDefault(); if (!q.checkValidity()) { q.reportValidity(); return; }
-    q.outerHTML = '<div class="done"><h3>Đã ghi nhận yêu cầu báo giá</h3><p>TROVA sẽ liên hệ lại qua số điện thoại bạn để lại.</p><p class="warn">Bản chạy thử: yêu cầu chưa được gửi đi.</p></div>';
+    // Web tĩnh không có máy chủ nhận form (11/12): mở thư soạn sẵn gửi trovavietnam@gmail.com
+    var v = function (n) { var x = q.querySelector('[name=' + n + ']'); return x ? x.value : ''; };
+    var body = 'Họ tên: ' + v('name') + '\nĐiện thoại/Zalo: ' + v('phone') + '\nKhách hàng: ' + v('type') + '\nTỉnh/thành giao hàng: ' + v('province') + '\nSản phẩm quan tâm: ' + v('group') + '\n\n' + v('msg');
+    location.href = 'mailto:trovavietnam@gmail.com?subject=' + encodeURIComponent('Yêu cầu báo giá TROVA – ' + v('name')) + '&body=' + encodeURIComponent(body);
+    q.outerHTML = '<div class="done"><h3>Gửi email yêu cầu báo giá</h3><p>Ứng dụng email của bạn đã mở sẵn nội dung, bấm Gửi để TROVA nhận yêu cầu. Nếu không thấy email mở ra, gọi <a href="tel:0914765778"><b>0914 765 778</b></a> hoặc gửi tới <b>trovavietnam@gmail.com</b>.</p></div>';
   });
   badge();
 })();
