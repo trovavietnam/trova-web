@@ -181,6 +181,13 @@
     document.getElementById('track-r').innerHTML = o ? '<div class="done"><b>Đơn ' + o.id + '</b><p>Trạng thái: ' + o.status + '</p><p>Đặt lúc ' + new Date(o.at).toLocaleString('vi-VN') + '</p></div>'
       : '<p class="warn">Không tìm thấy đơn. Kiểm tra lại mã đơn và số điện thoại.</p>';
   });
+  // 15/12: gửi form về Google Trang tính (Apps Script); lỗi mạng hoặc chưa cấu hình → mở email soạn sẵn
+  var sendForm = function (fields, subject, body, done) {
+    var mail = function () { location.href = 'mailto:trovavietnam@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body); done(false); };
+    if (!window.TROVA_FORM || !window.fetch) return mail();
+    fields.page = location.href;
+    fetch(window.TROVA_FORM, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(fields) }).then(function () { done(true); }, mail);
+  };
   // Form báo giá
   var q = document.getElementById('quote');
   if (q) q.addEventListener('submit', function (e) {
@@ -188,16 +195,22 @@
     // Web tĩnh không có máy chủ nhận form (11/12): mở thư soạn sẵn gửi trovavietnam@gmail.com
     var v = function (n) { var x = q.querySelector('[name=' + n + ']'); return x ? x.value : ''; };
     var body = 'Họ tên: ' + v('name') + '\nĐiện thoại/Zalo: ' + v('phone') + '\nKhách hàng: ' + v('type') + '\nTỉnh/thành giao hàng: ' + v('province') + '\nSản phẩm quan tâm: ' + v('group') + '\n\n' + v('msg');
-    location.href = 'mailto:trovavietnam@gmail.com?subject=' + encodeURIComponent('Yêu cầu báo giá TROVA – ' + v('name')) + '&body=' + encodeURIComponent(body);
-    q.outerHTML = '<div class="done"><h3>Gửi email yêu cầu báo giá</h3><p>Ứng dụng email của bạn đã mở sẵn nội dung, bấm Gửi để TROVA nhận yêu cầu. Nếu không thấy email mở ra, gọi <a href="tel:0914765778"><b>0914 765 778</b></a> hoặc gửi tới <b>trovavietnam@gmail.com</b>.</p></div>';
+    var btn = q.querySelector('button'); if (btn) { btn.disabled = true; btn.textContent = 'Đang gửi…'; }
+    sendForm({ loai: 'Liên hệ', name: v('name'), phone: v('phone'), type: v('type'), province: v('province'), group: v('group'), msg: v('msg'), web: v('web') }, 'Yêu cầu báo giá TROVA – ' + v('name'), body, function (ok) {
+      q.outerHTML = ok ? '<div class="done"><h3>TROVA đã nhận yêu cầu</h3><p>Nhân viên tư vấn sẽ gọi lại cho bạn trong giờ làm việc (Thứ 2 – Thứ 7, 8:00 – 17:30). Cần gấp, gọi <a href="tel:0914765778"><b>0914 765 778</b></a>.</p></div>'
+        : '<div class="done"><h3>Gửi email yêu cầu báo giá</h3><p>Ứng dụng email của bạn đã mở sẵn nội dung, bấm Gửi để TROVA nhận yêu cầu. Nếu không thấy email mở ra, gọi <a href="tel:0914765778"><b>0914 765 778</b></a> hoặc gửi tới <b>trovavietnam@gmail.com</b>.</p></div>';
+    });
   });
   // Form «Yêu cầu tư vấn» trang SP (13/12): web tĩnh → mở thư soạn sẵn
   document.querySelectorAll('form.tvf').forEach(function (f) {
     f.addEventListener('submit', function (e) {
       e.preventDefault(); if (!f.checkValidity()) { f.reportValidity(); return; }
       var v = function (n) { return f.querySelector('[name=' + n + ']').value; }, sp = f.getAttribute('data-sp');
-      location.href = 'mailto:trovavietnam@gmail.com?subject=' + encodeURIComponent('Yêu cầu tư vấn ' + sp) + '&body=' + encodeURIComponent('Sản phẩm: ' + sp + '\nHọ tên: ' + v('name') + '\nĐiện thoại: ' + v('phone') + '\nTrang: ' + location.href);
-      f.innerHTML = '<b>Đã mở email yêu cầu tư vấn</b><span>Bấm Gửi trong ứng dụng email để TROVA nhận yêu cầu. Cần gấp, gọi <a href="tel:0914765778"><b>0914 765 778</b></a>.</span>';
+      var b = f.querySelector('button'); b.disabled = true; b.textContent = 'Đang gửi…';
+      sendForm({ loai: 'Yêu cầu tư vấn', sp: sp, name: v('name'), phone: v('phone'), web: v('web') }, 'Yêu cầu tư vấn ' + sp, 'Sản phẩm: ' + sp + '\nHọ tên: ' + v('name') + '\nĐiện thoại: ' + v('phone') + '\nTrang: ' + location.href, function (ok) {
+        f.innerHTML = ok ? '<b>TROVA đã nhận yêu cầu</b><span>Nhân viên tư vấn sẽ gọi lại trong giờ làm việc (Thứ 2 – Thứ 7, 8:00 – 17:30). Cần gấp, gọi <a href="tel:0914765778"><b>0914 765 778</b></a>.</span>'
+          : '<b>Đã mở email yêu cầu tư vấn</b><span>Bấm Gửi trong ứng dụng email để TROVA nhận yêu cầu. Cần gấp, gọi <a href="tel:0914765778"><b>0914 765 778</b></a>.</span>';
+      });
     });
   });
   badge();
