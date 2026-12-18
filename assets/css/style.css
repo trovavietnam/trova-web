@@ -535,3 +535,4 @@ header.site .mega .wrap{display:block;height:auto;gap:0}
 @media(max-width:760px){.tl3{grid-template-columns:1fr}.tlb{grid-template-columns:1fr}.tlb img{max-width:200px}}
 .tli{margin-top:18px}.tli .dc span{margin-top:0}#thong-tin{scroll-margin-top:110px}
 .dc b.sm{font-size:22px;line-height:43px}
+.thb button span{white-space:nowrap}@media(max-width:560px){.thb button span{font-size:10px}}
