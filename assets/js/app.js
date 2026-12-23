@@ -222,4 +222,17 @@
     });
   });
   badge();
+  // Bộ đếm lượt truy cập chân trang (23/12): 1 lượt = 1 trình duyệt trong 30 phút; chỉ cộng trên trova.vn; lỗi thì ẩn ô đếm
+  (function () {
+    var box = document.querySelector('[data-vc]'); if (!box || !window.TROVA_FORM || navigator.webdriver) return;
+    var live = /^(www\.)?trova\.vn$/.test(location.hostname), now = Date.now(), last = 0;
+    try { last = +localStorage.getItem('trova_vc') || 0; } catch (e) { }
+    var moi = live && now - last > 18e5;
+    if (live) try { localStorage.setItem('trova_vc', now); } catch (e) { }
+    fetch(window.TROVA_FORM + '?dem=' + (!live ? 'doc' : moi ? 'moi' : 'xem')).then(function (r) { return r.json(); }).then(function (d) {
+      if (!(d.tong >= 0)) return;
+      ['ngay', 'thang', 'tong'].forEach(function (k) { box.querySelector('[data-vc-' + k + ']').textContent = Number(d[k]).toLocaleString('vi-VN'); });
+      box.hidden = false;
+    }).catch(function () { });
+  })();
 })();

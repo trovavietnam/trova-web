@@ -536,3 +536,8 @@ header.site .mega .wrap{display:block;height:auto;gap:0}
 .tli{margin-top:18px}.tli .dc span{margin-top:0}#thong-tin{scroll-margin-top:110px}
 .dc b.sm{font-size:22px;line-height:43px}
 .thb button span{white-space:nowrap}@media(max-width:560px){.thb button span{font-size:10px}}
+
+/* Bộ đếm lượt truy cập, dưới icon mạng xã hội (23/12) */
+.ft2 .vc{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);max-width:260px}.ft2 .vc[hidden]{display:none}
+.ft2 .vc b{display:block;color:#fff;font-size:13px;margin-bottom:6px}.ft2 .vc dl{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px;margin:0}
+.ft2 .vc dt{font-weight:400;font-size:12px;margin:0;color:inherit;opacity:.75}.ft2 .vc dd{margin:0;color:#fff;opacity:1;font-weight:700;font-size:16px;font-variant-numeric:tabular-nums}
