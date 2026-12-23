@@ -77,7 +77,7 @@
     };
     window.addEventListener('scroll', onS, { passive: true }); onS();
   }
-  // Công cụ tính vật tư (trang chủ). Định mức theo TDS; lấy mức cao, chưa cộng hao hụt.
+  // Công cụ tính vật tư (trang chủ). Định mức theo TDS, mỗi hạng mục một số, chưa cộng hao hụt.
   var cl = document.getElementById('calc'), CD = window.TROVA_CALC;
   if (cl && CD) {
     var $ = function (i) { return document.getElementById(i); }, nf = function (x) { return (Math.round(x * 100) / 100).toLocaleString('vi-VN'); };
@@ -98,24 +98,24 @@
       m.textContent = ok && t ? 'Thành tiền tạm tính: ' + t.toLocaleString('vi-VN') + ' đ (đã gồm VAT, chưa gồm phí giao)' : 'Thành tiền: hiện khi TROVA công bố giá.';
     };
     var run = function () {
-      var d = CD[$('cp').value], A = parseFloat($('ca').value) || 0, T = parseFloat($('ct').value) || 0, o = d.o[$('co').value || 0], lo, hi, how;
+      var d = CD[$('cp').value], A = parseFloat($('ca').value) || 0, T = parseFloat($('ct').value) || 0, o = d.o[$('co').value || 0], hi, how;  // 23/12 (Tín): mỗi hạng mục MỘT số định mức (số giữa khoảng TDS, tính ở gen.py calc_data)
       if (!(A > 0)) { $('cr').textContent = '…'; $('cd').textContent = 'Nhập diện tích'; return; }
       if (d.m === 'vol') {
-        var L = A * T; lo = hi = null;
+        var L = A * T;
         var n = Math.ceil(L / d.y);
         $('cr').textContent = n + ' ' + d.u + ' ' + d.p[0] + ' kg';
         $('cd').textContent = nf(L) + ' lít vữa (' + nf(A) + ' m² × ' + nf(T) + ' mm), năng suất ~' + nf(d.y) + ' lít vữa / bao. Chưa tính hao hụt.';
         money([[n, d.c]]);
         return;
       }
-      var f = d.m === 'mm' ? T : 1; lo = A * o[1] * f; hi = A * o[2] * f;
-      how = (o[1] === o[2] ? nf(o[1]) : nf(o[1]) + '–' + nf(o[2])) + ' kg/m²' + (d.m === 'mm' ? '/mm × ' + nf(T) + ' mm' : '');
+      var f = d.m === 'mm' ? T : 1; hi = A * o[1] * f;
+      how = 'định mức ' + (Math.round(o[1] * 1000) / 1000).toLocaleString('vi-VN') + ' kg/m²' + (d.m === 'mm' ? '/mm × ' + nf(T) + ' mm' : '') + (d.o.length > 1 ? ' cho ' + o[0] : '');
       var big = d.p[0], sm = d.p[1], txt;
       if (sm) { var nb = Math.floor(hi / big), ns = Math.ceil((hi - nb * big) / sm - 1e-9); if (ns * sm >= big) { nb++; ns = 0; } txt = [nb ? nb + ' ' + d.u + ' ' + big + ' kg' : '', ns ? ns + ' ' + d.u + ' ' + sm + ' kg' : ''].filter(Boolean).join(' + ') || '1 ' + d.u + ' ' + sm + ' kg'; }
       else txt = Math.max(1, Math.ceil(hi / big - 1e-9)) + ' ' + d.u + ' ' + big + ' kg';
       $('cr').textContent = txt;
       if (sm) money([[nb, d.c + '-' + big], [ns, d.c + '-' + sm]]); else money([[Math.max(1, Math.ceil(hi / big - 1e-9)), d.c]]);
-      $('cd').textContent = 'Cần ' + (lo === hi ? nf(hi) : nf(lo) + '–' + nf(hi)) + ' kg (' + how + '). Tính theo mức cao, chưa cộng hao hụt.';
+      $('cd').textContent = 'Cần ' + nf(hi) + ' kg (' + how + '). Chưa cộng hao hụt.';
     };
     $('cp').addEventListener('change', setP); ['co', 'ca', 'ct'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); });
     setP();

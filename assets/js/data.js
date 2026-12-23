@@ -67,7 +67,7 @@ window.TROVA = {
   },
   {
    "code": "WP03",
-   "name": "TROVA 303 · Chống thấm gốc xi măng 2 thành phần – đàn hồi cao",
+   "name": "TROVA 303 · Chống thấm gốc xi măng 2 thành phần – đàn hồi",
    "pack": "Bộ 20 kg",
    "unit": "bộ",
    "price": null
