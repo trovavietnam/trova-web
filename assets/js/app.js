@@ -12,7 +12,7 @@
   function baseText(code) {
     var vs = D.products.filter(function (x) { return x.base === code; }); if (!vs.length) return null;
     var ps = vs.filter(function (x) { return x.price; }).map(function (x) { return x.price; });
-    return ps.length ? 'Từ ' + fmt(Math.min.apply(null, ps)) + ' / ' + vs[0].unit : 'Chờ công bố giá';
+    return ps.length ? (vs.length > 1 ? 'Từ ' : '') + fmt(Math.min.apply(null, ps)) + ' / ' + vs[0].unit : 'Chờ công bố giá';
   }
   function count() { var c = cart(), n = 0; for (var k in c) n += c[k]; return n; }
   function badge() { document.querySelectorAll('[data-cart-count]').forEach(function (e) { e.textContent = count(); }); }
@@ -104,7 +104,7 @@
         var L = A * T;
         var n = Math.ceil(L / d.y);
         $('cr').textContent = n + ' ' + d.u + ' ' + d.p[0] + ' kg';
-        $('cd').textContent = nf(L) + ' lít vữa (' + nf(A) + ' m² × ' + nf(T) + ' mm), năng suất ~' + nf(d.y) + ' lít vữa / bao. Chưa tính hao hụt.';
+        $('cd').textContent = nf(L) + ' lít vữa (' + nf(A) + ' m² × ' + nf(T) + ' mm), mỗi bao ~' + nf(d.y) + ' lít vữa. Chưa tính hao hụt.';
         money([[n, d.c]]);
         return;
       }
@@ -114,7 +114,7 @@
       if (sm) { var nb = Math.floor(hi / big), ns = Math.ceil((hi - nb * big) / sm - 1e-9); if (ns * sm >= big) { nb++; ns = 0; } txt = [nb ? nb + ' ' + d.u + ' ' + big + ' kg' : '', ns ? ns + ' ' + d.u + ' ' + sm + ' kg' : ''].filter(Boolean).join(' + ') || '1 ' + d.u + ' ' + sm + ' kg'; }
       else txt = Math.max(1, Math.ceil(hi / big - 1e-9)) + ' ' + d.u + ' ' + big + ' kg';
       $('cr').textContent = txt;
-      if (sm) money([[nb, d.c + '-' + big], [ns, d.c + '-' + sm]]); else money([[Math.max(1, Math.ceil(hi / big - 1e-9)), d.c]]);
+      if (sm) money([[nb, d.c + '-' + big], [ns, d.c + '-' + sm]]); else money([[Math.max(1, Math.ceil(hi / big - 1e-9)), d.k || d.c]]);
       $('cd').textContent = 'Cần ' + nf(hi) + ' kg (' + how + '). Chưa cộng hao hụt.';
     };
     $('cp').addEventListener('change', setP); ['co', 'ca', 'ct'].forEach(function (i) { $(i).addEventListener('input', run); $(i).addEventListener('change', run); });

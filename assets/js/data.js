@@ -73,14 +73,6 @@ window.TROVA = {
    "price": null
   },
   {
-   "code": "WP04-5",
-   "base": "WP04",
-   "name": "TROVA 304 · Chống thấm Acrylic đàn hồi – tường ngoài",
-   "pack": "Thùng 5 kg",
-   "unit": "thùng",
-   "price": null
-  },
-  {
    "code": "WP04-20",
    "base": "WP04",
    "name": "TROVA 304 · Chống thấm Acrylic đàn hồi – tường ngoài",
@@ -89,26 +81,10 @@ window.TROVA = {
    "price": null
   },
   {
-   "code": "WP05-5",
-   "base": "WP05",
-   "name": "TROVA 305 · Chống thấm Acrylic đàn hồi cao – sàn mái",
-   "pack": "Thùng 5 kg",
-   "unit": "thùng",
-   "price": null
-  },
-  {
    "code": "WP05-20",
    "base": "WP05",
    "name": "TROVA 305 · Chống thấm Acrylic đàn hồi cao – sàn mái",
    "pack": "Thùng 20 kg",
-   "unit": "thùng",
-   "price": null
-  },
-  {
-   "code": "WP06-5",
-   "base": "WP06",
-   "name": "TROVA 306 · Chống thấm PU cải tiến, gốc nước – đàn hồi siêu cao",
-   "pack": "Thùng 5 kg",
    "unit": "thùng",
    "price": null
   },
